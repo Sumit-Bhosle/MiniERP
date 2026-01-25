@@ -1,8 +1,179 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    :root {
+        --bg: #F4F7F6;
+        --card: #111827;
+        --accent: #2563eb;
+        --accent-2: #22c55e;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+    }
+
+    body {
+        background: var(--bg);
+    }
+
+    .dashboard {
+        min-height: 85vh;
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--text);
+    }
+
+    .dashboard h1 {
+        font-size: 2.8rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: 0.5px;
+        color: var(--card);
+    }
+
+    .dashboard p {
+        color: var(--muted);
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+    }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        width: 100%;
+        max-width: 1000px;
+    }
+
+    .card {
+        background: linear-gradient(145deg, #0b1220, #141c2f);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(37,99,235,0.25), transparent 60%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .card:hover::before {
+        opacity: 1;
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    }
+
+    .card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: var(--muted);
+    }
+
+    .card .stat {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .card a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        padding: 10px 16px;
+        border-radius: 8px;
+        display: inline-block;
+        transition: background 0.25s ease;
+    }
+
+    .items a { background: var(--accent); }
+    .purchase a { background: var(--accent-2); }
+    .users a { background: #7c3aed; }
+
+    .items a:hover { background: #1d4ed8; }
+    .purchase a:hover { background: #16a34a; }
+    .users a:hover { background: #6d28d9; }
+
+    .controls {
+        margin-top: 40px;
+    }
+
+    .controls button {
+        background: transparent;
+        border: 1px solid var(--muted);
+        color: var(--card);
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .controls button:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    @@media (max-width: 600px) {
+        .dashboard h1 {
+            font-size: 2.2rem;
+        }
+    }
+</style>
+
+<div class="dashboard">
+    <h1>MiniERP Dashboard</h1>
+    <p>Control inventory, purchases and users from one place</p>
+
+    <div class="card-grid" id="cardGrid">
+        <div class="card items">
+            <h3>Inventory Items</h3>
+            <div class="stat">📦</div>
+            <a asp-controller="Items" asp-action="Index">Manage Items</a>
+        </div>
+
+        <div class="card purchase">
+            <h3>Purchase Orders</h3>
+            <div class="stat">🧾</div>
+            <a asp-controller="Purchase" asp-action="Index">View Orders</a>
+        </div>
+
+        <div class="card users">
+            <h3>User Management</h3>
+            <div class="stat">👤</div>
+            <a asp-area="Admin" asp-controller="UserManagement" asp-action="Index">Admin Panel</a>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="shuffleCards()">Shuffle Dashboard</button>
+    </div>
 </div>
+
+<script>
+    function shuffleCards() {
+        const grid = document.getElementById("cardGrid");
+        const cards = Array.from(grid.children);
+
+        cards.sort(() => Math.random() - 0.5);
+
+        cards.forEach(card => {
+            card.style.opacity = 0;
+            setTimeout(() => {
+                grid.appendChild(card);
+                card.style.opacity = 1;
+            }, 200);
+        });
+    }
+</script>

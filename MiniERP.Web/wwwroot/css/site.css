@@ -19,6 +19,12 @@ html {
 
 body {
   margin-bottom: 60px;
+  /* background-image: url("/MiniERP.Web/images/erp_background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat; */
+
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
