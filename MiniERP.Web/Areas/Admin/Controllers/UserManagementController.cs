@@ -47,7 +47,7 @@ namespace MiniERP.Web.Areas.Admin.Controllers
         public async Task<IActionResult> AddRole(string id, string role)
         {
             // Console.WriteLine("➡ AddRole HIT: " + id + " / " + role);
-            
+
             var user = await _userManager.FindByIdAsync(id);
 
             if (user != null && await _roleManager.RoleExistsAsync(role))
@@ -65,7 +65,7 @@ namespace MiniERP.Web.Areas.Admin.Controllers
         public async Task<IActionResult> RemoveRole(string id, string role)
         {
             // Console.WriteLine("➡ RemoveRole HIT: " + id + " / " + role);
-            
+
             var user = await _userManager.FindByIdAsync(id);
 
             if (user != null && await _roleManager.RoleExistsAsync(role))
@@ -76,5 +76,25 @@ namespace MiniERP.Web.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+
+        // ---------------- DELETE USER ----------------
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteUser(string id)
+        {
+            // Console.WriteLine("DeleteUser HIT: " + id);
+
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user != null)
+            {
+                await _userManager.DeleteAsync(user);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
     }
+
 }

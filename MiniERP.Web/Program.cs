@@ -56,4 +56,6 @@ using (var scope = app.Services.CreateScope())
     await IdentitySeed.SeedAsync(userManager, roleManager);
 }
 
+// default admin - username: admin@erp password: Admin@123
+
 app.Run();
