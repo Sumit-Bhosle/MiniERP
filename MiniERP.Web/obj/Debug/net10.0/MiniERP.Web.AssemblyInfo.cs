@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniERP.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+332e8e8aa02b9f0b26f7293b73b02914386a4724")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c137bf06e58b188b5ff87151ce8dd68b5ad563a4")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniERP.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniERP.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

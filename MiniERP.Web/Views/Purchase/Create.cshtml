@@ -15,26 +15,30 @@
     </div>
 
     <div class="mb-3">
-        <label class="form-label">Select Item</label>
-        <select asp-for="ItemId" class="form-control">
+        <label asp-for="ItemId" class="form-label">Select Item</label>
+        <select asp-for="ItemId"
+                asp-items="ViewBag.ItemList"
+                class="form-control">
             <option value="">-- Select Item --</option>
-            @foreach (var i in ViewBag.Items)
-            {
-                <option value="@i.ItemId">@i.ItemName (₹@i.UnitPrice)</option>
-            }
         </select>
         <span asp-validation-for="ItemId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Quantity" class="form-label"></label>
-        <input asp-for="Quantity" class="form-control" type="number" id="qtyBox" />
+        <input asp-for="Quantity"
+               class="form-control"
+               type="number"
+               id="qtyBox" />
         <span asp-validation-for="Quantity" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="TotalPrice" class="form-label"></label>
-        <input asp-for="TotalPrice" class="form-control" id="totalBox" readonly />
+        <input asp-for="TotalPrice"
+               class="form-control"
+               id="totalBox"
+               readonly />
     </div>
 
     <button type="submit" class="btn btn-success">Submit</button>
@@ -47,17 +51,18 @@
         const total = document.getElementById("totalBox");
         const itemDropdown = document.querySelector("select[name='ItemId']");
 
-        let itemPrices = {
-            @foreach (var i in ViewBag.Items)
+        // Prices injected from server
+        const itemPrices = {
+            @foreach (var item in (IEnumerable<MiniERP.Web.Models.Item>)ViewBag.ItemList.Items)
             {
-                <text>@i.ItemId: @i.UnitPrice, </text>
+                <text>@item.ItemId: @item.UnitPrice,</text>
             }
         };
 
         function updateTotal() {
-            let itemId = itemDropdown.value;
-            let price = itemPrices[itemId] || 0;
-            let quantity = qty.value || 0;
+            const itemId = itemDropdown.value;
+            const price = itemPrices[itemId] || 0;
+            const quantity = qty.value || 0;
 
             total.value = (price * quantity).toFixed(2);
         }

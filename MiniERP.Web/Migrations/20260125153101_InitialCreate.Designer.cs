@@ -12,7 +12,7 @@ using MiniERP.Web.Models;
 namespace MiniERP.Web.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251114153038_InitialCreate")]
+    [Migration("20260125153101_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
